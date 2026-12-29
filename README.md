@@ -39,7 +39,7 @@ frontend → backend → AI (Ollama, KURE-v3, Docling)
 
 | 기술 | 역할 | 레포 |
 |---|---|---|
-| React (제안, 확정 전) | 채팅 화면 | `frontend` |
+| React | 채팅 화면 | `frontend` |
 | FastAPI | API 서버 | `backend`, `AI` |
 | PostgreSQL | 교수, 논문, 조건, 대화, 검색 결과 저장 | `backend` |
 | pgvector | 벡터 저장, 유사도 검색 | `backend` |
