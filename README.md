@@ -5,6 +5,12 @@
 ## 이 레포에서 하는 일
 
 - 질문 분류: `search`, `detail`, `change_criteria`, `document`, `general`
+  search : 교수(DB)에 대한 검색
+  detail : 이미 찾은 교수에 대한 상세 검색
+  change_criteria : 채용 조건에 대한 질문
+  document : RAG로 임베딩한 문서에 대한 검색(교수 제출 논문)이 될 것 같습니다.
+  general : DB나 RAG 안쓰는 질문
+
 - 대화와 문서에서 채용 조건 추출
 - text-to-SQL, 일반 답변, 대화 요약
 - 문서의 표와 본문 추출, 임베딩 생성
@@ -22,8 +28,6 @@
 채용 조건을 대화로 입력하거나 문서로 업로드하면, 조건에 맞는 교수를 찾아 근거와 함께 보여주는 채팅 서비스입니다.
 AI는 조건 검색만 돕고, 채용과 탈락은 사람이 결정합니다.
 
-> 현재 설계 단계이며 아직 구현된 코드는 없습니다.
-
 ## 전체 구조
 
 ```text
@@ -37,16 +41,16 @@ frontend → backend → AI (Ollama, KURE-v3, Docling)
 
 ## 기술 스택
 
-| 기술 | 역할 | 레포 |
-|---|---|---|
-| React | 채팅 화면 | `frontend` |
-| FastAPI | API 서버 | `backend`, `AI` |
-| PostgreSQL | 교수, 논문, 조건, 대화, 검색 결과 저장 | `backend` |
-| pgvector | 벡터 저장, 유사도 검색 | `backend` |
-| sqlglot | 생성된 SQL 검사 | `backend` |
-| Ollama + `qwen3:8b` | 질문 분류, 조건 추출, text-to-SQL, 답변, 요약 | `AI` |
-| [KURE-v3](https://huggingface.co/nlpai-lab/KURE-v3) | 임베딩 (1,024차원) | `AI` |
-| Docling | 업로드 문서의 표와 본문 추출 | `AI` |
+| 기술                                                | 역할                                          | 레포            |
+| --------------------------------------------------- | --------------------------------------------- | --------------- |
+| React                                               | 채팅 화면                                     | `frontend`      |
+| FastAPI                                             | API 서버                                      | `backend`, `AI` |
+| PostgreSQL                                          | 교수, 논문, 조건, 대화, 검색 결과 저장        | `backend`       |
+| pgvector                                            | 벡터 저장, 유사도 검색                        | `backend`       |
+| sqlglot                                             | 생성된 SQL 검사                               | `backend`       |
+| Ollama + `qwen3:8b`                                 | 질문 분류, 조건 추출, text-to-SQL, 답변, 요약 | `AI`            |
+| [KURE-v3](https://huggingface.co/nlpai-lab/KURE-v3) | 임베딩 (1,024차원)                            | `AI`            |
+| Docling                                             | 업로드 문서의 표와 본문 추출                  | `AI`            |
 
 Elasticsearch는 사용하지 않습니다. vLLM과 파인튜닝은 필요할 때 검토합니다.
 
@@ -61,13 +65,13 @@ Elasticsearch는 사용하지 않습니다. vLLM과 파인튜닝은 필요할 �
 
 ## 역할 분담 (5명)
 
-| 담당 | 레포 | 맡을 일 |
-|---|---|---|
-| A. 프론트엔드 | `frontend` | 채팅 화면, 조건 카드, 결과 표, 파일 업로드, 새 창 이어가기 |
-| B. 백엔드: 대화 | `backend` | 대화·메시지 API, 후보군과 검색 결과 저장, 컨텍스트 한도, 로그인, 일정·레포 간 조율 |
-| C. 백엔드: 데이터·검색 | `backend` | DB 스키마, 교수·논문 데이터, 조건별 SQL 조립, SQL 검사·실행, 평가용 정답 SQL과 채점 |
-| D. AI: LLM | `AI` | 질문 분류, 조건 추출, text-to-SQL, 일반 답변, 대화 요약 |
-| E. AI: 문서·임베딩 | `AI` | Docling 표 추출, KURE-v3 임베딩, 문서 검색, 연구 분야 유사 검색 |
+| 담당                   | 레포       | 맡을 일                                                                             |
+| ---------------------- | ---------- | ----------------------------------------------------------------------------------- |
+| A. 프론트엔드          | `frontend` | 채팅 화면, 조건 카드, 결과 표, 파일 업로드, 새 창 이어가기                          |
+| B. 백엔드: 대화        | `backend`  | 대화·메시지 API, 후보군과 검색 결과 저장, 컨텍스트 한도, 로그인, 일정·레포 간 조율  |
+| C. 백엔드: 데이터·검색 | `backend`  | DB 스키마, 교수·논문 데이터, 조건별 SQL 조립, SQL 검사·실행, 평가용 정답 SQL과 채점 |
+| D. AI: LLM             | `AI`       | 질문 분류, 조건 추출, text-to-SQL, 일반 답변, 대화 요약                             |
+| E. AI: 문서·임베딩     | `AI`       | Docling 표 추출, KURE-v3 임베딩, 문서 검색, 연구 분야 유사 검색                     |
 
 ## 진행 순서
 
