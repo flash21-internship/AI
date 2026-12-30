@@ -1,0 +1,4 @@
+# torch는 GPU(CUDA) 버전에 맞춰 setup.sh에서 따로 설치한다.
+transformers==5.27.1
+accelerate==1.16.0
+huggingface_hub==2.8.0
