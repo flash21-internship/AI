@@ -1,0 +1,6 @@
+# 가중치·캐시·가상환경은 올리지 않는다.
+models/
+.venv/
+.hf_cache/
+.pip-cache/
+__pycache__/
