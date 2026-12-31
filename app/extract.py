@@ -169,7 +169,7 @@ def _minimum(value, op):
 
 def _paper(c, quote, said):
     years = _number(c["years"], "개?년", quote, said)
-    count = _number(c["count"], "편|건|개(?!년)", quote, said)
+    count = _number(c["count"], "편|건|개(?!년|월)", quote, said)
     count = 1 if count is None else _minimum(count, c["op"])
     if years is not None and not 1 <= years <= 100:
         raise Unsupported("기간은 '최근 3년'처럼 적어 주세요")
