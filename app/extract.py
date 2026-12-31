@@ -153,7 +153,7 @@ def _squash(text: str) -> str:
 def _number(value, unit, quote, said):
     """모델이 적은 수가 원문에 단위와 함께 있어야 한다. 모델이 빠뜨린 수는 인용에서 찾는다."""
     if value is None:
-        found = re.search(rf"(\d+){unit}", quote)
+        found = re.search(rf"(\d+)(?:{unit})", quote)
         return int(found[1]) if found else None
     word = rf"|{KOREAN[value]}" if value in KOREAN else ""
     if not re.search(rf"(?<!\d)(?:{value}{word})(?:{unit})", said):
